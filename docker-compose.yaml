@@ -1,0 +1,27 @@
+name: amalbiladi
+services:
+  app:
+    image: node:22-bookworm
+    container_name: amalbiladi-site
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        if [ ! -d /src/.git ]; then git clone --depth 1 https://github.com/niamamesmouki/amalbiladi-site /src; else git -C /src pull --ff-only || true; fi
+        cd /src && npm ci --omit=dev --no-audit --no-fund
+        exec node server.js
+    environment:
+      DATA_DIR: /data
+      SITE_URL: ${SITE_URL}
+      SETUP_CODE: ${SETUP_CODE}
+      NOINDEX: "1"
+      TRUST_PROXY: "1"
+    volumes: ["src:/src", "data:/data"]
+    networks: [web]
+networks:
+  web:
+    external: true
+    name: almountada_default
+volumes: {src: {}, data: {}}
