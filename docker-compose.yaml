@@ -1,6 +1,6 @@
 name: amalbiladi
 services:
-  app:
+  amalbiladi:
     image: node:22-bookworm
     container_name: amalbiladi-site
     restart: unless-stopped
